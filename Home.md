@@ -59,7 +59,7 @@ const router = new Router({
 
 ```
 
-Finally after you've created the router instance, call the `UseRouter()` method to generate the callback handler routes and navigation guards.
+Finally after you've created the router instance, call the `useRouter()` method to generate the callback handler routes and navigation guards.
 
 ```js
 mainOidc.useRouter(router);
