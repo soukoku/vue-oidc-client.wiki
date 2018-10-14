@@ -59,21 +59,40 @@ const router = new Router({
 
 ```
 
-Finally after you've created the router instance, call the `useRouter()` method to generate the callback handler routes and navigation guards.
+After you've created the router instance, call the `useRouter()` method to generate the callback handler routes and navigation guards.
 
 ```js
 mainOidc.useRouter(router);
 ```
 
-## Getting Current User Info
+## App Start
+Before you create your root Vue instance, you need to call the startup() method and wait until it's done. This is required to load existing user info on first page load.
+
+```js
+mainOidc.startup().then(() => {
+  new Vue({
+    router,
+    render: h => h(App)
+  }).$mount('#app');
+});
+
+```
+
+## Using it in Vue Components
 
 The auth instance provides three properties related to current user that you can use in various Vue components.
 These properties are reactive so the component will be notified if they change.
 
 ```js
-mainAuth.isAuthenticated; // if logged in
-mainAuth.accessToken;     // if applicable
-mainAuth.userProfile;     // user claims object
+mainOidc.isAuthenticated; // if logged in
+mainOidc.accessToken;     // if applicable and valid
+mainOidc.userProfile;     // user claims object
+```
+
+The auth instance also provides `signIn()` and `signOut()` methods. It's usually unnecessary to call `signIn()` manually but it's there if needed. If you have integrated with the Vue router you'll need to pass it to the `signOut()` method like below.
+
+```js
+mainOidc.signOut(this.$router);
 ```
 
 # References
