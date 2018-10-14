@@ -66,7 +66,7 @@ mainOidc.useRouter(router);
 ```
 
 ## App Start
-Before you create your root Vue instance, you need to call the startup() method and wait until it's done. This is required to load existing user info on first page load.
+Before you create your root Vue instance, you need to call the `startup()` method and wait until it's done. This is required to load existing user info on first page load.
 
 ```js
 mainOidc.startup().then(() => {
