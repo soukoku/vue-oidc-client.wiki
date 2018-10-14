@@ -89,11 +89,7 @@ mainOidc.accessToken;     // if applicable and valid
 mainOidc.userProfile;     // user claims object
 ```
 
-The auth instance also provides `signIn()` and `signOut()` methods. It's usually unnecessary to call `signIn()` manually but it's there if needed. If you have integrated with the Vue router you'll need to pass it to the `signOut()` method like below.
-
-```js
-mainOidc.signOut(this.$router);
-```
+The auth instance also provides `signIn()` and `signOut()` methods. It's usually unnecessary to call `signIn()` manually but it's still there if needed.
 
 # References
 
