@@ -66,14 +66,16 @@ mainOidc.useRouter(router);
 ```
 
 ## App Start
-Before you create your root Vue instance, you need to call the `startup()` method and wait until it's done. This is required to load existing user info on first page load.
+Before you create your root Vue instance, you need to call the `startup()` method and wait until it's done. This is required to load existing user info or handle redirects on first page load. If the promise returns true then it's ok to create the Vue instance.
 
 ```js
-mainOidc.startup().then(() => {
-  new Vue({
-    router,
-    render: h => h(App)
-  }).$mount('#app');
+mainOidc.startup().then(ok => {
+  if (ok) {
+    new Vue({
+      router,
+      render: h => h(App)
+    }).$mount('#app');
+  }
 });
 
 ```
