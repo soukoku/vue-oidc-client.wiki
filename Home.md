@@ -26,13 +26,14 @@ The lib does not allow you to define the various redirect urls in the configurat
 ```js
 // authName and appUrl are the values passed in createOidcAuth()
 
-// use these if SignInType is Window
-redirect_uri = `${appBaseUrl}auth/signinwin/${authName}`;
-post_logout_redirect_uri = appBaseUrl;
+// register these as the redirect url with the provider
+`${appBaseUrl}auth/signinsilent/${authName}`;
+`${appBaseUrl}auth/signinwin/${authName}`;
+`${appBaseUrl}auth/signinpop/${authName}`;
 
-// use these if SignInType is Popup
-popup_post_logout_redirect_uri = `${appBaseUrl}auth/signoutpop/${authName}`;
-popup_redirect_uri = `${appBaseUrl}auth/signinpop/${authName}`;
+// register these as the logout redirect url (if separate from normal redirect) with the provider
+`${appBaseUrl}`;
+`${appBaseUrl}auth/signoutpop/${authName}`;
 
 ```
 
