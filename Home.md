@@ -8,7 +8,7 @@ Assuming your app will be hosted on the url `https://mydomain.com/myapp`, then y
 ```js
 import { createOidcAuth, SignInType } from 'vue-oidc-client';
 
-const appUrl = 'https://mydomain.com/myapp';
+const appUrl = 'https://mydomain.com/myapp/';
 
 // SignInType could be Window or Popup
 var mainOidc = createOidcAuth('main', SignInType.Window, appUrl , {
@@ -21,7 +21,7 @@ var mainOidc = createOidcAuth('main', SignInType.Window, appUrl , {
 
 ## Redirect Urls
 
-The lib does not allow you to define the various redirect urls in the configuration object in the `createOidcAuth()` method. Choose the relevant generated url formats below when registering your app with an openid connect provider.
+The lib does not allow you to define the various redirect urls in the configuration object in the `createOidcAuth()` method. Use the url formats below when registering your app with an openid connect provider.
 
 ```js
 // authName and appUrl are the values passed in createOidcAuth()
@@ -31,7 +31,8 @@ The lib does not allow you to define the various redirect urls in the configurat
 `${appBaseUrl}auth/signinwin/${authName}`;
 `${appBaseUrl}auth/signinpop/${authName}`;
 
-// register these as the logout redirect url (if separate from normal redirect) with the provider
+// also register these as the logout redirect url 
+// (or as normal redirect urls if not separately available)
 `${appBaseUrl}`;
 `${appBaseUrl}auth/signoutpop/${authName}`;
 
