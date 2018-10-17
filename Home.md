@@ -27,14 +27,14 @@ The lib does not allow you to define the various redirect urls in the configurat
 // authName and appUrl are the values passed in createOidcAuth()
 
 // register these as the redirect url with the provider
-`${appBaseUrl}auth/signinsilent/${authName}`;
-`${appBaseUrl}auth/signinwin/${authName}`;
-`${appBaseUrl}auth/signinpop/${authName}`;
+`${appUrl}auth/signinsilent/${authName}`;
+`${appUrl}auth/signinwin/${authName}`;
+`${appUrl}auth/signinpop/${authName}`;
 
 // also register these as the logout redirect url 
 // (or as normal redirect urls if not separately available)
-`${appBaseUrl}`;
-`${appBaseUrl}auth/signoutpop/${authName}`;
+`${appUrl}`;
+`${appUrl}auth/signoutpop/${authName}`;
 
 ```
 
@@ -84,13 +84,16 @@ mainOidc.startup().then(ok => {
 
 ## Using it in Vue Components
 
-The auth instance provides three properties related to current user that you can use in various Vue components.
+The auth instance provides properties related to current user or initial config that you can use in various Vue components.
 These properties are reactive so the component will be notified if they change.
 
 ```js
 mainOidc.isAuthenticated; // if logged in
 mainOidc.accessToken;     // if applicable and valid
 mainOidc.userProfile;     // user claims object
+
+mainOidc.appUrl;   // value passed in createOidcAuth()
+mainOidc.authName; // value passed in createOidcAuth()
 ```
 
 The auth instance also provides `signIn()` and `signOut()` methods. It's usually unnecessary to call `signIn()` manually but it's still there if needed.
