@@ -3,11 +3,12 @@ This lib is meant to be used in a Vue project with Vue Router. If you're not usi
 # Using the lib
 
 ## Creating an Auth Instance
-Assuming your app will be hosted on the url `https://mydomain.com/myapp`, then you can import the lib and create an instance of it like the example below.
+Assuming your app will be hosted on the url `https://mydomain.com/myapp/`, then you can import the lib and create an instance of it like the example below.
 
 ```js
 import { createOidcAuth, SignInType } from 'vue-oidc-client';
 
+// note the ending '/'
 const appUrl = 'https://mydomain.com/myapp/';
 
 // SignInType could be Window or Popup
