@@ -41,7 +41,7 @@ The lib does not allow you to define the various redirect urls in the configurat
 
 ## Router Integration
 
-When there's a route that needs to be protected with the `mainOidc` instance, add its `authName` to the route's meta property like below
+When there's a route that needs to be protected with the `mainOidc` instance, add its `authName` to the route's meta property like below (not the use of `history` mode)
 
 ```js
 
