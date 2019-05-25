@@ -26,7 +26,7 @@ in its [configuration section](https://github.com/IdentityModel/oidc-client-js/w
 
 ### Redirect Urls
 
-The lib defines the these default redirect urls if you don't defined them in the config object. 
+The lib defines these default redirect urls if you don't define them in the config object. 
 Use the formats below when registering your app with an openid connect provider if using the
 default paths.
 
