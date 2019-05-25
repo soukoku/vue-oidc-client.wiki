@@ -23,6 +23,18 @@ var mainOidc = createOidcAuth('main', SignInType.Window, appUrl , {
 The last parameter is the same configuration object for `oidc-client`'s `UserManager` as described
 in its [configuration section](https://github.com/IdentityModel/oidc-client-js/wiki#configuration).
 
+### Transpiling
+
+When imported from node_modules like above, the referenced file is the source and may need transpiling.
+In a vue-cli 3 project you can add this lib to the transpiling list.
+
+```js
+// in vue.config.js
+module.exports = {
+  transpileDependencies: ['vue-oidc-client']
+}
+```
+
 
 ### Redirect Urls
 
