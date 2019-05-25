@@ -20,14 +20,20 @@ var mainOidc = createOidcAuth('main', SignInType.Window, appUrl , {
 });
 ```
 
-## Redirect Urls
+The last parameter is the same configuration object for `oidc-client`'s `UserManager` as described
+in its [configuration section](https://github.com/IdentityModel/oidc-client-js/wiki#configuration).
 
-The lib does not allow you to define the various redirect urls in the configuration object in the `createOidcAuth()` method. Use the url formats below when registering your app with an openid connect provider.
+
+### Redirect Urls
+
+The lib defines the these default redirect urls if you don't defined them in the config object. 
+Use the formats below when registering your app with an openid connect provider if using the
+default paths.
 
 ```js
 // authName and appUrl are the values passed in createOidcAuth()
 
-// register these as the redirect url with the provider
+// register these as the allowed redirect urls with the provider
 `${appUrl}auth/signinsilent/${authName}`;
 `${appUrl}auth/signinwin/${authName}`;
 `${appUrl}auth/signinpop/${authName}`;
@@ -41,7 +47,7 @@ The lib does not allow you to define the various redirect urls in the configurat
 
 ## Router Integration
 
-When there's a route that needs to be protected with the `mainOidc` instance, add its `authName` to the route's meta property like below (note the use of `history` mode)
+When there's a route that needs to be protected with an `oidc` instance, add its `authName` to the route's meta property like below (note the use of `history` mode)
 
 ```js
 
@@ -98,7 +104,3 @@ mainOidc.authName; // value passed in createOidcAuth()
 ```
 
 The auth instance also provides `signIn()` and `signOut()` methods. It's usually unnecessary to call `signIn()` manually but it's still there if needed.
-
-# References
-
-This lib uses the oidc-client lib under the hood and the configuration object for `createOidcAuth()` is the same one used by `UserManager`. Refer to the [Configuration](https://github.com/IdentityModel/oidc-client-js/wiki#configuration) section to see all the possible config properties. Note the redirect urls are always defined by this lib and cannot be overridden.
