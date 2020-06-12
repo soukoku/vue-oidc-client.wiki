@@ -115,4 +115,10 @@ mainOidc.appUrl;   // value passed in createOidcAuth()
 mainOidc.authName; // value passed in createOidcAuth()
 ```
 
-The auth instance also provides `signIn()` and `signOut()` methods. It's usually unnecessary to call `signIn()` manually but it's still there if needed.
+The auth instance also provides these additional methods:
+
+* `signIn()`
+* `signOut()`
+* `startSilentRenew()`
+* `stopSilentRenew()`
+
