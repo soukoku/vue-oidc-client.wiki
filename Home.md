@@ -122,3 +122,25 @@ The auth instance also provides these additional methods:
 * `startSilentRenew()`
 * `stopSilentRenew()`
 
+## Events
+This library re-emits the [events](https://github.com/IdentityModel/oidc-client-js/wiki#events) from the underlying `oidc-client` library. You can hook them like this:
+```js
+mainOidc.$on('userLoaded', function(user) {
+  console.log('user loaded', user)
+  // you can interact with your Vuex store if you want to save some details
+})
+
+mainOidc.$on('userSignedOut', function() {
+  console.log('user signed out');
+})
+```
+The events available are:
+  - `accessTokenExpiring`
+  - `accessTokenExpired`
+  - `silentRenewError`
+  - `userLoaded`
+  - `userUnloaded`
+  - `userSignedOut`
+  - `userSessionChanged`
+
+See [the sample project](https://github.com/soukoku/vue-oidc-client/blob/master/sample/src/main.js) for more examples.
