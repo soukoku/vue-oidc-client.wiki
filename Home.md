@@ -1,1 +1,1 @@
-Welcome to the vue-oidc-client wiki!
+See either [v1 docs](https://github.com/soukoku/vue-oidc-client/wiki/V1-Docs) or older [pre-v1 docs](https://github.com/soukoku/vue-oidc-client/wiki/Pre-v1-Docs).
