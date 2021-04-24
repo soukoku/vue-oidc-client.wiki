@@ -1,3 +1,6 @@
+**NOTE: this page describes pre-v1 versions.**
+
+
 This lib is meant to be used in a Vue project with Vue Router. If you're not using router functionality then this lib may be of limited use.
 
 # Using the lib
@@ -143,4 +146,4 @@ The events available are:
   - `userSignedOut`
   - `userSessionChanged`
 
-See [the sample project](https://github.com/soukoku/vue-oidc-client/blob/master/sample/src/main.js) for more examples.
+See [the sample project](https://github.com/soukoku/vue-oidc-client/tree/v0.4.2/sample/src/main.js) for more examples.
